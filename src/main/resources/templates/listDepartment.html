@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Departments List</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        body { background-color: #f0f2f5; }
+        .card {
+            margin: 10px 0;
+            border-radius: 12px;
+            box-shadow: 0 0 12px rgba(0,0,0,0.1);
+        }
+    </style>
+</head>
+<body>
+<div class="container mt-5">
+    <h2>Departments</h2>
+    <a th:href="@{'/departments/' + ${hospitalId} + '/new'}" class="btn btn-success mb-3">+ Add Department</a>
+    <div class="row">
+        <div class="col-md-12" th:each="dept : ${departments}">
+            <div class="card p-3 mb-2 d-flex justify-content-between align-items-center">
+                <div>
+                    <h5 th:text="${dept.name}"></h5>
+                    <p th:text="'Doctors: ' + ${dept.doctors.size()}"></p>
+                </div>
+                <div>
+                    <a th:href="@{'/departments/' + ${hospitalId} + '/edit/' + ${dept.id}}" class="btn btn-warning mb-1">✏ Edit</a>
+                    <a th:href="@{'/departments/' + ${hospitalId} + '/delete/' + ${dept.id}}" class="btn btn-danger">🗑 Delete</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+</body>
+</html>
